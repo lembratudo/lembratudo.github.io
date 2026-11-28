@@ -451,7 +451,7 @@ function activate(){active=true;try{localStorage.setItem("lembra-tudo-ativo","1"
 function updatePlan(){const used=(items||[]).filter(i=>!i.example).length;
   planBadge.textContent=active?L.planFull:L.planFree(Math.min(used,FREE_LIMIT),FREE_LIMIT)}
 function openPay(msg){payText.textContent=msg||L.payText;
-  payErr.hidden=true;payCode.value="";buyLink.hidden=!BUY_URL;if(BUY_URL)buyLink.href=BUY_URL;payBg.hidden=false}
+  payErr.hidden=true;payCode.value="";buyLink.hidden=!BUY_URL;if(BUY_URL)buyLink.href=LANG==="pt"?BUY_URL:BUY_URL+"?off=p0xs1vdr";payBg.hidden=false}
 try{items=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(items))items=samples();
 function idb(mode,fn){return new Promise((res,rej)=>{try{const o=indexedDB.open("lembra-tudo",1);
