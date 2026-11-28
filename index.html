@@ -95,6 +95,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .alerts .on{color:var(--ok);font-weight:600}
 .paytext{color:var(--muted);margin:0 0 14px}
 .buy{display:block;text-align:center;text-decoration:none;margin-bottom:16px}
+.paynote{color:var(--muted);font-size:12.5px;margin:10px 0 0;line-height:1.45}
 .payerr{color:var(--late);font-size:13px;margin:8px 0 0}
 .quick{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .quick h3,.fquick h3{margin:0;font:600 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -193,6 +194,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <a class="btn primary buy" id="buyLink" href="#" target="_blank" rel="noopener" hidden data-i18n="buy"></a>
     <label><span data-i18n="payLabel"></span><input id="payCode" autocomplete="off" autocapitalize="characters" placeholder="LT-XXXX-XXXX-XXXX"></label>
     <p class="payerr" id="payErr" hidden data-i18n="payErr"></p>
+    <p class="paynote" data-i18n="payDevices"></p>
     <div class="row"><button type="button" class="btn" id="payClose" data-i18n="notNow"></button><button type="submit" class="btn primary" data-i18n="activate"></button></div>
   </form>
 </div>
@@ -253,7 +255,7 @@ pt:{locale:"pt-BR",speech:"pt-BR",
   quickTitle:"Agendar compromisso",foot:"Seus dados ficam só neste aparelho. Sem cadastro, sem anúncios, sem assinatura.",add:"+ Adicionar",
   payTitle:"Libere o Lembra Tudo completo",payText:"A versão gratuita guarda até 3 lembretes. Com a versão completa você cadastra quantos quiser, para sempre, por um pagamento único. Preço de lançamento: R$ 39,90 (de R$ 59,90).",
   payLimit:"Você chegou ao limite de 3 lembretes da versão gratuita. Libere a versão completa para cadastrar quantos quiser.",payBadLink:"Esse link de ativação não funcionou. Digite o código abaixo.",
-  buy:"Comprar por R$ 39,90",buyHtml:"Comprar por R$ 39,90 <s style=\"opacity:.6;font-weight:500\">R$ 59,90</s>",payLabel:"Já comprou? Digite o código que você recebeu",payErr:"Código não reconhecido. Confira as letras e os traços.",notNow:"Agora não",activate:"Ativar",activated:"Versão completa ativada. Obrigado pela compra!",
+  buy:"Comprar por R$ 39,90",buyHtml:"Comprar por R$ 39,90 <s style=\"opacity:.6;font-weight:500\">R$ 59,90</s>",payLabel:"Já comprou? Digite o código que você recebeu",payErr:"Código não reconhecido. Confira as letras e os traços.",notNow:"Agora não",activate:"Ativar",activated:"Versão completa ativada. Obrigado pela compra! Para usar em outro aparelho, digite o mesmo código nele.",payDevices:"Use o mesmo código no celular, no tablet e no computador. Os lembretes ficam salvos em cada aparelho e não passam de um para o outro.",
   planFull:"Versão completa",planFree:(u,l)=>`Grátis · ${u} de ${l}`,
   formNew:"Novo lembrete",formNewAppt:"Novo compromisso",formEdit:"Editar lembrete",formEditAppt:"Editar compromisso",
   mic:"🎤 Falar",micStop:"■ Parar",listening:"Ouvindo…",voiceHint:"Diga, por exemplo: “dentista sexta às 15 horas”.",
@@ -289,7 +291,7 @@ es:{locale:"es",speech:"es-ES",
   quickTitle:"Agendar cita",foot:"Tus datos quedan solo en este dispositivo. Sin registro, sin anuncios, sin suscripción.",add:"+ Agregar",
   payTitle:"Desbloquea Lembra Tudo completo",payText:"La versión gratuita guarda hasta 3 recordatorios. Con la versión completa registras todos los que quieras, para siempre, con un único pago. Precio de lanzamiento: US$ 6,99 (antes US$ 10,99).",
   payLimit:"Llegaste al límite de 3 recordatorios de la versión gratuita. Desbloquea la versión completa para registrar todos los que quieras.",payBadLink:"Ese enlace de activación no funcionó. Escribe el código abajo.",
-  buy:"Comprar por US$ 6,99",buyHtml:"Comprar por US$ 6,99 <s style=\"opacity:.6;font-weight:500\">US$ 10,99</s>",payLabel:"¿Ya compraste? Escribe el código que recibiste",payErr:"Código no reconocido. Revisa las letras y los guiones.",notNow:"Ahora no",activate:"Activar",activated:"Versión completa activada. ¡Gracias por tu compra!",
+  buy:"Comprar por US$ 6,99",buyHtml:"Comprar por US$ 6,99 <s style=\"opacity:.6;font-weight:500\">US$ 10,99</s>",payLabel:"¿Ya compraste? Escribe el código que recibiste",payErr:"Código no reconocido. Revisa las letras y los guiones.",notNow:"Ahora no",activate:"Activar",activated:"Versión completa activada. ¡Gracias por tu compra! Para usarla en otro dispositivo, escribe el mismo código allí.",payDevices:"Usa el mismo código en el celular, la tablet y la computadora. Los recordatorios se guardan en cada dispositivo y no se pasan de uno a otro.",
   planFull:"Versión completa",planFree:(u,l)=>`Gratis · ${u} de ${l}`,
   formNew:"Nuevo recordatorio",formNewAppt:"Nueva cita",formEdit:"Editar recordatorio",formEditAppt:"Editar cita",
   mic:"🎤 Hablar",micStop:"■ Parar",listening:"Escuchando…",voiceHint:"Di, por ejemplo: “dentista el viernes a las 3 de la tarde”.",
@@ -325,7 +327,7 @@ en:{locale:"en-US",speech:"en-US",
   quickTitle:"Book an appointment",foot:"Your data stays on this device only. No sign-up, no ads, no subscription.",add:"+ Add",
   payTitle:"Unlock the full Lembra Tudo",payText:"The free version keeps up to 3 reminders. The full version lets you add as many as you want, forever, for a one-time payment. Launch price: US$ 6.99 (was US$ 10.99).",
   payLimit:"You've reached the 3-reminder limit of the free version. Unlock the full version to add as many as you want.",payBadLink:"That activation link didn't work. Type the code below.",
-  buy:"Buy for US$ 6.99",buyHtml:"Buy for US$ 6.99 <s style=\"opacity:.6;font-weight:500\">US$ 10.99</s>",payLabel:"Already bought it? Enter the code you received",payErr:"Code not recognized. Check the letters and dashes.",notNow:"Not now",activate:"Activate",activated:"Full version activated. Thanks for your purchase!",
+  buy:"Buy for US$ 6.99",buyHtml:"Buy for US$ 6.99 <s style=\"opacity:.6;font-weight:500\">US$ 10.99</s>",payLabel:"Already bought it? Enter the code you received",payErr:"Code not recognized. Check the letters and dashes.",notNow:"Not now",activate:"Activate",activated:"Full version activated. Thanks for your purchase! To use it on another device, enter the same code there.",payDevices:"Use the same code on your phone, tablet and computer. Reminders are saved on each device and don't sync between them.",
   planFull:"Full version",planFree:(u,l)=>`Free · ${u} of ${l}`,
   formNew:"New reminder",formNewAppt:"New appointment",formEdit:"Edit reminder",formEditAppt:"Edit appointment",
   mic:"🎤 Speak",micStop:"■ Stop",listening:"Listening…",voiceHint:"Say, for example: “dentist Friday at 3 pm”.",
@@ -361,7 +363,7 @@ zh:{locale:"zh-CN",speech:"zh-CN",
   quickTitle:"预约安排",foot:"数据只保存在这台设备上。无需注册，没有广告，没有订阅。",add:"+ 添加",
   payTitle:"解锁完整版 Lembra Tudo",payText:"免费版最多保存3条提醒。完整版可无限添加，永久使用，一次性付款。首发优惠价：US$ 6.99（原价 US$ 10.99）。",
   payLimit:"你已达到免费版3条提醒的上限。解锁完整版即可无限添加。",payBadLink:"该激活链接无效。请在下方输入激活码。",
-  buy:"US$ 6.99 购买",buyHtml:"US$ 6.99 购买 <s style=\"opacity:.6;font-weight:500\">US$ 10.99</s>",payLabel:"已购买？请输入收到的激活码",payErr:"激活码无法识别。请检查字母和连字符。",notNow:"以后再说",activate:"激活",activated:"完整版已激活，感谢购买！",
+  buy:"US$ 6.99 购买",buyHtml:"US$ 6.99 购买 <s style=\"opacity:.6;font-weight:500\">US$ 10.99</s>",payLabel:"已购买？请输入收到的激活码",payErr:"激活码无法识别。请检查字母和连字符。",notNow:"以后再说",activate:"激活",activated:"完整版已激活，感谢购买！要在其他设备上使用，请在该设备上输入同一个激活码。",payDevices:"同一个激活码可在手机、平板和电脑上使用。提醒分别保存在各台设备上，不会在设备之间同步。",
   planFull:"完整版",planFree:(u,l)=>`免费 · ${u}/${l}`,
   formNew:"新提醒",formNewAppt:"新预约",formEdit:"编辑提醒",formEditAppt:"编辑预约",
   mic:"🎤 语音输入",micStop:"■ 停止",listening:"正在听…",voiceHint:"例如说：“周五下午3点看牙医”。",
