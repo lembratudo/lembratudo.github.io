@@ -13,12 +13,13 @@
 <meta name="apple-mobile-web-app-title" content="Lembra Tudo">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap">
 <style>
 /* Layout: one column phone-first, sticky summary on top, list grouped by urgency, add form as a bottom sheet */
 :root{
   color-scheme:light;
   --yellow:#F7E7A6; --green:#CDEBD4; --purple:#DCCFF5; --blue:#CFE6F7;
+  --logo-bg:#F7E7A6; --logo-ink:#2E2650;
   --bg:#FAF6EE; --surface:#FFFFFF; --ink:#343A46; --muted:#787B84; --line:#ECE4D6;
   --accent:#D8CBF4; --accent-ink:#2E2650; --accent-strong:#6E56B8;
   --late:#B5564F; --soon:#8C6A12; --ok:#3A7D58;
@@ -26,12 +27,28 @@
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"Figtree", "Segoe UI", system-ui, sans-serif;
 }
+/* Temas: Pastel (padrão), Azul e Elegante. Todos claros. */
+:root[data-skin="azul"]{
+  --yellow:#E4EEF9; --green:#EEF2F6; --purple:#DCE7F4; --blue:#E8EEF5;
+  --logo-bg:#2B5F9E; --logo-ink:#FFFFFF;
+  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#1E2836; --muted:#677385; --line:#DFE4EB;
+  --accent:#2B5F9E; --accent-ink:#FFFFFF; --accent-strong:#2B5F9E;
+  --late:#B4413A; --soon:#8A6414; --ok:#2F7552; --late-bg:#F8E3E1; --soon-bg:#F6EBCF; --ok-bg:#DFF0E6}
+:root[data-skin="elegante"]{
+  --yellow:#F1E9DE; --green:#F5F1EB; --purple:#E8DDCF; --blue:#F0EBE4;
+  --logo-bg:#1C1915; --logo-ink:#F6F1EA;
+  --bg:#FBF9F6; --surface:#FFFFFF; --ink:#1C1915; --muted:#7B7167; --line:#E8E1D8;
+  --accent:#5A3E2B; --accent-ink:#FFFFFF; --accent-strong:#5A3E2B;
+  --late:#9E3B2F; --soon:#86601A; --ok:#3E6B4C; --late-bg:#F5E3DE; --soon-bg:#F3E9D3; --ok-bg:#E3EDE4;
+  --display:"Playfair Display", Georgia, "Times New Roman", serif}
+:root[data-skin="elegante"] h1{font-weight:600;letter-spacing:0}
+:root[data-skin="azul"] .fab,:root[data-skin="elegante"] .fab{box-shadow:0 6px 18px rgba(0,0,0,.18)}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
 .wrap{max-width:640px;margin:0 auto;padding-block:20px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:11px;background:var(--yellow);display:grid;place-items:center;color:var(--accent-ink);font:800 20px var(--display)}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--logo-bg);display:grid;place-items:center;color:var(--logo-ink);font:800 20px var(--display)}
 h1{font:700 26px/1 var(--display);margin:0;letter-spacing:-.01em}
 .tag{color:var(--muted);font-size:13px;margin:2px 0 0}
 .badge{background:none;cursor:pointer;font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
@@ -110,7 +127,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .chip[aria-pressed="true"]{background:var(--blue)!important;color:var(--ink)!important;border-color:var(--blue)!important}
 .ico{background:var(--blue)}
 .lang{font:600 12px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px;background:var(--surface);width:auto;cursor:pointer}
-.tools{display:flex;gap:8px;align-items:center}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 :lang(zh) body,:lang(zh) h1{font-family:"Figtree","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
 </style>
 
@@ -128,6 +145,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         <option value="es">ES · Español</option>
         <option value="en">EN · English</option>
         <option value="zh">中文</option>
+      </select>
+      <select class="lang" id="skinSel" data-i18n-aria="skinLabel">
+        <option value="pastel"></option><option value="azul"></option><option value="elegante"></option>
       </select>
       <button type="button" class="badge" id="planBadge"></button>
     </div>
@@ -225,6 +245,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 /* ================= Idiomas ================= */
 const I18N={
 pt:{locale:"pt-BR",speech:"pt-BR",
+  skinLabel:"Tema de cores",skins:{pastel:"🎨 Pastel",azul:"🎨 Azul",elegante:"🎨 Elegante"},
   tag:"Nada vence sem você saber.",summary:"Resumo",sumLate:"vencidos",sumSoon:"nos próximos 30 dias",sumMoney:"em assinaturas por mês",
   exHint:"Estes itens são exemplos para você ver como funciona.",exClear:"Apagar exemplos",
   alertIntro:"Receba um aviso no celular quando algo estiver para vencer.",notifBtn:"Ativar avisos no celular",icsBtn:"Adicionar ao calendário",
@@ -260,6 +281,7 @@ pt:{locale:"pt-BR",speech:"pt-BR",
   notif:{h1:"em 1 hora",d0:"hoje",d1:"amanhã",d2:"em 2 dias",d7:"em 1 semana",at:"às",dueAgo:n=>`venceu há ${n} dia${n>1?"s":""}`,dueToday:"vence hoje",dueTomorrow:"vence amanhã",dueIn:n=>`vence em ${n} dias`,tap:"Toque para abrir o Lembra Tudo."}},
 
 es:{locale:"es",speech:"es-ES",
+  skinLabel:"Tema de colores",skins:{pastel:"🎨 Pastel",azul:"🎨 Azul",elegante:"🎨 Elegante"},
   tag:"Nada vence sin que lo sepas.",summary:"Resumen",sumLate:"vencidos",sumSoon:"en los próximos 30 días",sumMoney:"en suscripciones al mes",
   exHint:"Estos elementos son ejemplos para que veas cómo funciona.",exClear:"Borrar ejemplos",
   alertIntro:"Recibe un aviso en el celular cuando algo esté por vencer.",notifBtn:"Activar avisos en el celular",icsBtn:"Agregar al calendario",
@@ -295,6 +317,7 @@ es:{locale:"es",speech:"es-ES",
   notif:{h1:"en 1 hora",d0:"hoy",d1:"mañana",d2:"en 2 días",d7:"en 1 semana",at:"a las",dueAgo:n=>`venció hace ${n} día${n>1?"s":""}`,dueToday:"vence hoy",dueTomorrow:"vence mañana",dueIn:n=>`vence en ${n} días`,tap:"Toca para abrir Lembra Tudo."}},
 
 en:{locale:"en-US",speech:"en-US",
+  skinLabel:"Color theme",skins:{pastel:"🎨 Pastel",azul:"🎨 Blue",elegante:"🎨 Elegant"},
   tag:"Nothing expires without you knowing.",summary:"Summary",sumLate:"overdue",sumSoon:"in the next 30 days",sumMoney:"in subscriptions per month",
   exHint:"These items are examples so you can see how it works.",exClear:"Delete examples",
   alertIntro:"Get a phone alert when something is about to expire.",notifBtn:"Turn on phone alerts",icsBtn:"Add to calendar",
@@ -330,6 +353,7 @@ en:{locale:"en-US",speech:"en-US",
   notif:{h1:"in 1 hour",d0:"today",d1:"tomorrow",d2:"in 2 days",d7:"in 1 week",at:"at",dueAgo:n=>`expired ${n} day${n>1?"s":""} ago`,dueToday:"is due today",dueTomorrow:"is due tomorrow",dueIn:n=>`is due in ${n} days`,tap:"Tap to open Lembra Tudo."}},
 
 zh:{locale:"zh-CN",speech:"zh-CN",
+  skinLabel:"颜色主题",skins:{pastel:"🎨 柔和",azul:"🎨 蓝色",elegante:"🎨 典雅"},
   tag:"到期的事，一件都不会忘。",summary:"概览",sumLate:"已过期",sumSoon:"未来30天内",sumMoney:"每月订阅费用",
   exHint:"这些是示例，帮助你了解使用方法。",exClear:"删除示例",
   alertIntro:"快到期时，在手机上收到提醒。",notifBtn:"开启手机提醒",icsBtn:"添加到日历",
@@ -670,6 +694,7 @@ function applyLang(){
   setAlerts(keepAl);
   [...fWarn.options].forEach(o=>o.textContent=L.warnN(o.value));
   micBtn.textContent=L.mic;
+  [...skinSel.options].forEach(o=>o.textContent=L.skins[o.value]);
   refreshAlertUI();renderPresets();render();
   if(!sheetBg.hidden)syncTypeUI();
   idb("readwrite",s=>s.put(LANG,"lang")).catch(()=>{});
@@ -678,6 +703,14 @@ langSel.addEventListener("change",()=>{LANG=langSel.value;try{localStorage.setIt
   // Exemplos acompanham o idioma escolhido
   if(items.some(i=>i.example)){const mine=items.filter(i=>!i.example);L=I18N[LANG];items=[...mine,...samples()];save()}
   applyLang()});
+
+/* ---------- Tema de cores ---------- */
+const SKEY="lembra-tudo-tema";const SKIN_BG={pastel:"#FAF6EE",azul:"#F4F6F9",elegante:"#FBF9F6"};
+let SKIN="pastel";try{const v=localStorage.getItem(SKEY);if(SKIN_BG[v])SKIN=v}catch(e){}
+function applySkin(){if(SKIN==="pastel")document.documentElement.removeAttribute("data-skin");else document.documentElement.setAttribute("data-skin",SKIN);
+  skinSel.value=SKIN;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=SKIN_BG[SKIN]}
+skinSel.addEventListener("change",()=>{SKIN=skinSel.value;try{localStorage.setItem(SKEY,SKIN)}catch(e){}applySkin()});
+applySkin();
 
 /* ---------- Pagamento ---------- */
 planBadge.onclick=()=>{if(!active)openPay()};
